@@ -1,29 +1,112 @@
 {
   "geode": "6.2.0",
-  "gd": {"win":"2.2091","mac":"2.2091","android":"2.2091","ios":"2.2091"},
+  "gd": {
+    "win": "2.2091",
+    "mac": "2.2091",
+    "android": "2.2091",
+    "ios": "2.2091"
+  },
   "id": "the-real-hive-age.average-mod-menu",
   "name": "Average Mod Menu",
-  "version": "v0.1.0",
+  "version": "v0.2.0",
   "developer": "TheRealHiveAge",
   "description": "A categorized general-purpose Geometry Dash settings hub.",
-  "links": {"source":"https://github.com/TheRealHiveAge/average-mod-menu"},
-  "tags": ["universal","interface","customization","utility"],
+  "links": {
+    "source": "https://github.com/TheRealHiveAge/average-mod-menu"
+  },
+  "tags": [
+    "universal",
+    "interface",
+    "customization",
+    "utility"
+  ],
   "settings": {
-    "global-title":{"type":"title","name":"Global"},
-    "menu-enabled":{"type":"bool","name":"Enable menu framework","description":"Enables the Average Mod Menu settings framework.","default":true},
-    "safe-mode":{"type":"bool","name":"Safe Mode","description":"Keeps experimental options disabled unless explicitly enabled.","default":true},
-    "ui-scale":{"type":"float","name":"UI Scale","default":1.0,"min":0.75,"max":1.5,"control":{"slider":true,"slider-step":0.05,"input":true}},
-    "accent-color":{"type":"color","name":"Accent Color","default":"#b52ac4"},
-    "level-title":{"type":"title","name":"Level"},
-    "show-practice-info":{"type":"bool","name":"Show Practice Information","default":true},
-    "show-attempt-info":{"type":"bool","name":"Show Attempt Information","default":true},
-    "creator-title":{"type":"title","name":"Creator"},
-    "show-editor-labels":{"type":"bool","name":"Show Editor Labels","default":true},
-    "interface-title":{"type":"title","name":"Interface"},
-    "compact-interface":{"type":"bool","name":"Compact Interface","default":false},
-    "animate-interface":{"type":"bool","name":"Animate Menu Transitions","default":true},
-    "blur-background":{"type":"bool","name":"Blur Menu Background","default":false},
-    "keybinds-title":{"type":"title","name":"Keybinds"},
-    "open-menu-keybind":{"type":"keybind","name":"Open Menu","description":"Reserved shortcut for the custom menu overlay."}
+    "global-title": {
+      "type": "title",
+      "name": "Global"
+    },
+    "menu-enabled": {
+      "type": "bool",
+      "name": "Enable menu framework",
+      "description": "Enables the Average Mod Menu settings framework.",
+      "default": true
+    },
+    "safe-mode": {
+      "type": "bool",
+      "name": "Safe Mode",
+      "description": "Keeps experimental options disabled unless explicitly enabled.",
+      "default": true
+    },
+    "ui-scale": {
+      "type": "float",
+      "name": "UI Scale",
+      "default": 1,
+      "min": 0.75,
+      "max": 1.5,
+      "control": {
+        "slider": true,
+        "slider-step": 0.05,
+        "input": true
+      }
+    },
+    "accent-color": {
+      "type": "color",
+      "name": "Accent Color",
+      "default": "#b52ac4"
+    },
+    "level-title": {
+      "type": "title",
+      "name": "Level"
+    },
+    "show-practice-info": {
+      "type": "bool",
+      "name": "Show Practice Information",
+      "default": true
+    },
+    "show-attempt-info": {
+      "type": "bool",
+      "name": "Show Attempt Information",
+      "default": true
+    },
+    "creator-title": {
+      "type": "title",
+      "name": "Creator"
+    },
+    "show-editor-labels": {
+      "type": "bool",
+      "name": "Show Editor Labels",
+      "default": true
+    },
+    "interface-title": {
+      "type": "title",
+      "name": "Interface"
+    },
+    "compact-interface": {
+      "type": "bool",
+      "name": "Compact Interface",
+      "default": false,
+      "description": "Use a denser layout in the Average Mod Menu."
+    },
+    "animate-interface": {
+      "type": "bool",
+      "name": "Animate Menu Transitions",
+      "default": true,
+      "description": "Use the Geometry Dash popup entrance animation."
+    },
+    "blur-background": {
+      "type": "bool",
+      "name": "Blur Menu Background",
+      "default": false
+    },
+    "keybinds-title": {
+      "type": "title",
+      "name": "Keybinds"
+    },
+    "open-menu-keybind": {
+      "type": "keybind",
+      "name": "Open Menu",
+      "description": "Reserved shortcut for the custom menu overlay.",
+      "default": "Ctrl+Shift+M"
+    }
   }
 }
