@@ -18,14 +18,14 @@ struct Category {
 };
 std::vector<Category> const& getCategories() {
     static std::vector<Category> const data = {
-        {"Global", {{"Safe Mode", "safe-mode"}, {"Compact Interface", "compact-interface"}, {"FPS Bypass", nullptr}, {"Physics Bypass", nullptr}, {"Speedhack", nullptr}, {"Pitch Shift", nullptr}, {"Audio Speed", nullptr}, {"Vertical Sync", nullptr}}},
-        {"Level", {{"Practice Completion", nullptr}, {"Accurate Percentage", nullptr}, {"Platformer Tools", nullptr}, {"All Passable", nullptr}, {"Always Show Coins", nullptr}, {"Auto LDM", nullptr}, {"Auto Checkpoints", nullptr}, {"Instant Complete", nullptr}, {"Show Attempt Info", "show-attempt-info"}}},
+        {"Global", {{"Safe Mode", nullptr}, {"Compact Interface", "compact-interface"}, {"FPS Bypass", nullptr}, {"Physics Bypass", nullptr}, {"Speedhack", nullptr}, {"Pitch Shift", nullptr}, {"Audio Speed", nullptr}, {"Vertical Sync", nullptr}}},
+        {"Level", {{"Practice Completion", nullptr}, {"Accurate Percentage", nullptr}, {"Platformer Tools", nullptr}, {"All Passable", nullptr}, {"Always Show Coins", nullptr}, {"Auto LDM", nullptr}, {"Auto Checkpoints", nullptr}, {"Instant Complete", nullptr}, {"Show Attempt Info", nullptr}}},
         {"Bypass", {{"Allow Low Volume", nullptr}, {"Character Filter Bypass", nullptr}, {"Character Limit Bypass", nullptr}, {"Checkpoint Limit", nullptr}, {"Quick Chests", nullptr}, {"Level Copy Bypass", nullptr}, {"Menu Gameplay", nullptr}, {"Music Customizer", nullptr}}},
         {"Player", {{"Always Show Trail", nullptr}, {"Ball Rotation Fix", nullptr}, {"Click Teleport", nullptr}, {"Custom Wave Trail", nullptr}, {"Force Ghost Trail", nullptr}, {"Hide Player", nullptr}, {"Jump Hack", nullptr}, {"Mute Audio on Death", nullptr}, {"No Respawn Flash", nullptr}, {"No Robot Fire", nullptr}}},
         {"Bot", {{"Record", nullptr}, {"Playback", nullptr}, {"Replays", nullptr}, {"Practice Fix Mode", nullptr}, {"Ignore Inputs", nullptr}}},
-        {"Creator", {{"Custom Object Bypass", nullptr}, {"Default Song Bypass", nullptr}, {"Free Scroll", nullptr}, {"Hide Triggers", nullptr}, {"Hide UI", nullptr}, {"Show Editor Labels", "show-editor-labels"}, {"No C Mark", nullptr}, {"Slider Limit", nullptr}, {"Smooth Editor Trail", nullptr}, {"Verify Bypass", nullptr}}},
-        {"Labels", {{"Show Labels", nullptr}, {"Show in Editor", "show-editor-labels"}, {"Cheat Indicator", nullptr}, {"FPS", nullptr}, {"Attempt", "show-attempt-info"}, {"Percentage", nullptr}, {"Level Time", nullptr}, {"Best Run", nullptr}, {"Clock", nullptr}, {"CPS", nullptr}}},
-        {"Interface", {{"Animate Windows", "animate-interface"}, {"Blur Background", "blur-background"}, {"Compact Layout", "compact-interface"}, {"Theme", nullptr}, {"Accent Color", nullptr}, {"Background Color", nullptr}, {"Font", nullptr}, {"Font Size", nullptr}, {"Language", nullptr}}},
+        {"Creator", {{"Custom Object Bypass", nullptr}, {"Default Song Bypass", nullptr}, {"Free Scroll", nullptr}, {"Hide Triggers", nullptr}, {"Hide UI", nullptr}, {"Show Editor Labels", nullptr}, {"No C Mark", nullptr}, {"Slider Limit", nullptr}, {"Smooth Editor Trail", nullptr}, {"Verify Bypass", nullptr}}},
+        {"Labels", {{"Show Labels", nullptr}, {"Show in Editor", nullptr}, {"Cheat Indicator", nullptr}, {"FPS", nullptr}, {"Attempt", nullptr}, {"Percentage", nullptr}, {"Level Time", nullptr}, {"Best Run", nullptr}, {"Clock", nullptr}, {"CPS", nullptr}}},
+        {"Interface", {{"Animate Windows", "animate-interface"}, {"Blur Background", nullptr}, {"Compact Layout", "compact-interface"}, {"Theme", nullptr}, {"Accent Color", nullptr}, {"Background Color", nullptr}, {"Font", nullptr}, {"Font Size", nullptr}, {"Language", nullptr}}},
         {"Keybinds", {{"Open Menu: Ctrl + Shift + M", nullptr}}},
         {"Screenshot", {{"Screenshot", nullptr}, {"Copy to Clipboard", nullptr}, {"Hide UI", nullptr}, {"Hide Player", nullptr}, {"Hide Other Players", nullptr}, {"Auto Screenshot", nullptr}}}
     };
@@ -39,6 +39,7 @@ class AverageMenuPopup : public Popup<> {
 
     bool init() {
         if (!Popup<>::init(430.f, 285.f)) return false;
+        this->m_noElasticity = !Mod::get()->getSettingValue<bool>("animate-interface");
         this->setTitle("Average Mod Menu");
         auto size = m_mainLayer->getContentSize();
 
@@ -84,12 +85,14 @@ class AverageMenuPopup : public Popup<> {
         menu->setPosition({0.f, 0.f});
         m_rows->addChild(menu);
 
+        bool compact = Mod::get()->getSettingValue<bool>("compact-interface");
+        float rowGap = compact ? 17.f : 20.f;
         float y = 180.f;
         int count = 0;
         for (auto const& option : cat.options) {
             if (count++ >= 9) break;
             auto label = CCLabelBMFont::create(option.label, "bigFont.fnt");
-            label->setScale(.42f);
+            label->setScale(compact ? .37f : .42f);
             label->setAnchorPoint({0.f, .5f});
             label->setPosition({134.f, y});
             m_rows->addChild(label);
@@ -114,7 +117,7 @@ class AverageMenuPopup : public Popup<> {
             auto line = CCLayerColor::create({70, 70, 80, 100}, 245.f, 1.f);
             line->setPosition({132.f, y - 10.f});
             m_rows->addChild(line);
-            y -= 20.f;
+            y -= rowGap;
         }
 
         auto footer = CCLabelBMFont::create("SOON = not implemented yet", "chatFont.fnt");
