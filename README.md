@@ -1,24 +1,18 @@
 # Average Mod Menu
 
-A Geode mod project for a categorized Geometry Dash 2.2 settings hub inspired by the supplied reference image.
+A categorized in-game menu for Geometry Dash 2.2, built with Geode 6.2.
 
-## Current state: v0.1.0 foundation
+## v0.2.0
 
-This first build establishes the Geode project, persistent settings, and CI packaging. Initial settings are available through the mod settings page in Geode.
+- Adds an AMM button to the main menu.
+- Opens the menu with Ctrl + Shift + M.
+- Adds ten categories: Global, Level, Bypass, Player, Bot, Creator, Labels, Interface, Keybinds and Screenshot.
+- Stores the working interface preferences in Geode settings.
+- Compact Interface changes the density of the menu rows.
+- Animate Windows controls the popup entrance animation.
 
-### Categories planned
-- Global
-- Level
-- Bypass
-- Player
-- Bot
-- Creator
-- Labels
-- Interface
-- Keybinds
-- Screenshot
-
-Important: options in the reference require separate game hooks or platform-specific support. They will not be advertised as working until implemented and tested. This first release is the project foundation, not a claim that every item in the reference is already implemented.
+Rows marked SOON are catalogued but are not implemented yet. They are deliberately non-interactive; this avoids presenting game hooks that do not exist as working features.
 
 ## Build
-The GitHub Actions workflow builds a Windows x64 Geode package. Download it from the workflow Artifacts section after a successful run.
+
+GitHub Actions builds the Windows x64 .geode package. Open Actions, select the latest successful run, and download the average-mod-menu-win64 artifact.
