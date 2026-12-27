@@ -2,6 +2,7 @@
 #include <Geode/modify/MenuLayer.hpp>
 #include <Geode/loader/SettingV3.hpp>
 #include <Geode/loader/GameEvent.hpp>
+#include <Geode/ui/Popup.hpp>
 #include <string>
 #include <vector>
 
@@ -33,13 +34,12 @@ std::vector<Category> const& getCategories() {
 }
 }
 
-class AverageMenuPopup : public Popup<> {
+class AverageMenuPopup : public geode::Popup {
     int m_category = 0;
     CCNode* m_rows = nullptr;
 
     bool init() {
-        if (!Popup<>::init(430.f, 285.f)) return false;
-        this->m_noElasticity = !Mod::get()->getSettingValue<bool>("animate-interface");
+        if (!geode::Popup::init(430.f, 285.f)) return false;
         this->setTitle("Average Mod Menu");
         auto size = m_mainLayer->getContentSize();
 
